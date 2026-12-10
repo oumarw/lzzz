@@ -1,0 +1,23 @@
+/* Account: sign-in and student profile */
+.account-narrow { max-width: 520px; }
+.account-card { padding: 24px; display: grid; gap: 20px; align-content: start; }
+.account-card h2 { font-size: 20px; }
+.account-cols { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.account-side { justify-items: start; }
+.who { display: flex; align-items: center; gap: 12px; }
+.who-icon { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand); }
+.who-email { font-weight: 700; overflow-wrap: anywhere; }
+.sent { justify-items: center; text-align: center; }
+.sent p { color: var(--muted); }
+.sent-icon { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: var(--ok-soft); color: var(--ok); }
+input:disabled { opacity: .6; }
+
+/* Account link in the sidebar footer and mobile top bar */
+.side-account { width: 100%; }
+.top-actions { display: flex; align-items: center; gap: 8px; }
+.top-account { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--line); color: var(--ink); }
+.top-account[aria-current='page'] { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+
+@media (max-width: 900px) {
+  .account-cols { grid-template-columns: minmax(0, 1fr); }
+}

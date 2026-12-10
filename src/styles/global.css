@@ -1,0 +1,93 @@
+/*
+  VOICE   calm, encouraging, focused — a good study desk, not a gadget.
+  IDEA    a student's notebook: sand-coloured paper, deep green ink, gold highlighter.
+  PICTURE notes turning into a highlighted summary card and a ticked quiz.
+  COLOUR  sand ground, deep Mauritanian green, gold highlight, red only for mistakes.
+  TYPE    Manrope (Latin) + IBM Plex Sans Arabic; logical CSS properties throughout for RTL.
+*/
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f6f0e4, #101c18);
+  --bg-2: light-dark(#efe6d4, #0c1613);
+  --surface: light-dark(#fffdf8, #172822);
+  --surface-2: light-dark(#f9f4ea, #1d3129);
+  --ink: light-dark(#16211d, #edf0e8);
+  --muted: light-dark(#5a675f, #a5b2a9);
+  --line: light-dark(#e4d9c4, #2a4037);
+  --brand: light-dark(#0f4c3a, #63c29c);
+  --brand-strong: light-dark(#0a3a2c, #86d6b4);
+  --brand-soft: light-dark(#dcebe2, #1e3d32);
+  --on-brand: light-dark(#ffffff, #0a1813);
+  --gold: #e8b54a;
+  --gold-soft: light-dark(#fbefcf, #3b3220);
+  --ok: light-dark(#17724a, #74d6a3);
+  --ok-soft: light-dark(#dff2e7, #183a2b);
+  --bad: light-dark(#b3261e, #ff8f85);
+  --bad-soft: light-dark(#fbe3e0, #3d1f1d);
+  --shadow: 0 1px 2px rgb(20 30 25 / .06), 0 8px 24px -12px rgb(20 30 25 / .18);
+  --radius: 16px;
+  --font: 'Manrope Variable', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+:root[dir='rtl'] { --font: 'IBM Plex Sans Arabic', 'Manrope Variable', system-ui, sans-serif; }
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.6 var(--font); overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+:root[dir='rtl'] body { line-height: 1.75; }
+h1, h2, h3 { line-height: 1.12; margin: 0; text-wrap: balance; font-weight: 800; letter-spacing: -0.02em; }
+:root[dir='rtl'] h1, :root[dir='rtl'] h2, :root[dir='rtl'] h3 { letter-spacing: 0; line-height: 1.35; font-weight: 700; }
+p { margin: 0; }
+a { color: var(--brand); }
+button, input, textarea, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 46px; padding: 10px 20px; border-radius: 999px; border: 1.5px solid transparent;
+  font-weight: 700; font-size: 15px; text-decoration: none; cursor: pointer;
+  transition: background .15s, transform .15s, border-color .15s;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--brand); color: var(--on-brand); }
+.btn-primary:hover { background: var(--brand-strong); }
+.btn-ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+.btn-ghost:hover { border-color: var(--brand); }
+.btn-gold { background: var(--gold); color: #1d1606; }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+.btn svg { width: 18px; height: 18px; flex: none; }
+:root[dir='rtl'] .flip { transform: scaleX(-1); }
+
+/* Cards & fields */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.field { display: grid; gap: 8px; }
+.label { font-weight: 700; font-size: 14px; }
+.hint { color: var(--muted); font-size: 13px; }
+textarea, input[type='text'], input[type='email'], select {
+  width: 100%; font-size: 16px; padding: 14px 16px; border-radius: 12px;
+  border: 1.5px solid var(--line); background: var(--surface-2); resize: vertical;
+}
+textarea:focus, input:focus, select:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px var(--brand-soft); }
+
+/* Segmented control */
+.seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line); }
+.seg button {
+  min-height: 38px; padding: 6px 14px; border: 0; border-radius: 999px; background: transparent;
+  font-weight: 600; font-size: 14px; cursor: pointer; color: var(--muted);
+}
+.seg button[aria-pressed='true'] { background: var(--surface); color: var(--brand); box-shadow: var(--shadow); }
+
+/* Pills */
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.pill .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.pill-off { background: var(--gold-soft); color: light-dark(#7a5410, #f0c873); }
+.pill-on { background: var(--ok-soft); color: var(--ok); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
