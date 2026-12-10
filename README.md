@@ -90,6 +90,10 @@ The tutor asks for `{ task: 'explain', stream: true }`; the Edge Function forwar
 
 When a student signs in on a browser that holds guest history, the dashboard offers to **add it to their account** (with original dates), or to ask later. Nothing moves without that click, since the browser may be shared.
 
+## Deploying on Netlify
+
+`netlify.toml` holds the build settings. On netlify.com: **Add new site → Import an existing project → GitHub**, pick this repository, keep the detected settings, and add the three `VITE_*` variables under **Site configuration → Environment variables** (then **Deploys → Trigger deploy**). Every push to `main` redeploys. Add the Netlify address to Supabase **Authentication → URL Configuration** and to the function's `ALLOWED_ORIGINS`.
+
 ## Languages and RTL
 
 - French is the default. The app follows the browser language when it is Arabic or English, and remembers the student's choice.
@@ -99,6 +103,5 @@ When a student signs in on a browser that holds guest history, the dashboard off
 
 ## Next steps
 
-- Deploy: static hosting for `dist/` (Vercel, Netlify, Cloudflare Pages) + Supabase project
 - Spaced-repetition review of missed quiz questions
 - Export a summary as PDF for printing
